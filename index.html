@@ -187,6 +187,22 @@ body.opened .tkshadow{animation:tkin 1.1s cubic-bezier(.2,.8,.2,1) .75s both}
 .tl time{font-family:var(--roman);font-size:22px;letter-spacing:.06em}
 .tl p{font-size:14.5px;letter-spacing:.2em;color:var(--soft);margin-top:2px}
 
+/* ── 章節 ── */
+.chap{padding:96px 30px 28px;text-align:center}
+.chap .hand{font-size:50px}
+.chap .poem{margin-top:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 22px 0}
+.pair .p{aspect-ratio:2/3;overflow:hidden}
+.pair .low{margin-top:56px}
+.wide{margin:12px 22px 0}
+.wide .ph{aspect-ratio:3/2;overflow:hidden}
+.wide.bleed{margin-left:0;margin-right:0}
+.wide .capt{margin:14px 0 0}
+.mosaic{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin:14px 22px 0;height:440px}
+.mosaic .tall{grid-row:1/3;overflow:hidden}.mosaic .sm{overflow:hidden}
+.offset{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:end;margin:12px 22px 0}
+.offset .p{aspect-ratio:2/3;overflow:hidden;margin-top:-60px;position:relative;z-index:1;box-shadow:0 0 0 8px var(--linen)}
+.offset .capt{margin:0 0 10px}
 /* ── 地點 ── */
 .addr{padding:80px 30px 30px;text-align:center}
 .addr .hand{font-size:52px}
@@ -223,7 +239,7 @@ body.opened .tkshadow{animation:tkin 1.1s cubic-bezier(.2,.8,.2,1) .75s both}
 
 /* ── 結尾 ── */
 .end{padding:70px 22px 90px;text-align:center}
-.end .ph{height:420px;margin:0 0 34px}
+.end .ph{height:300px;margin:0 0 34px}
 .end .ph img{object-position:50% 70%}
 .end .dt{font-family:var(--roman);font-size:15px;letter-spacing:.3em;color:var(--soft)}
 .end .see{font-family:var(--hand);font-size:54px;margin-top:6px;color:var(--ink)}
@@ -310,6 +326,15 @@ body.opened .card{animation:cardin 1s cubic-bezier(.2,.8,.2,1) .9s both}
 </section>
 <p class="capt rv">It is you, it has always been you.</p>
 
+<section class="pair rv">
+  <div class="p"><img loading="lazy" src="photos/a1.jpg" alt="" style="object-position:50% 60%"></div>
+  <div class="p low"><img loading="lazy" src="photos/a2.jpg" alt="" style="object-position:50% 70%"></div>
+</section>
+<section class="wide rv">
+  <div class="ph"><img loading="lazy" src="photos/4.jpg" alt="" style="object-position:45% 55%"></div>
+  <p class="capt" style="text-align:right">Follow love, wherever it goes.</p>
+</section>
+
 <section class="textblock">
   <p class="poem rv">
     遇見你之前<br>
@@ -321,9 +346,13 @@ body.opened .card{animation:cardin 1s cubic-bezier(.2,.8,.2,1) .9s both}
   <div class="about c rv">About us</div>
 </section>
 
-<section class="single rv">
-  <div class="ph"><img loading="lazy" src="photos/4.jpg" alt=""></div>
-  <p class="capt" style="margin:14px 0 0;text-align:right">Follow love, wherever it goes.</p>
+
+
+<section class="chap rv"><div class="hand">Sweetest Day</div><p class="poem">粉色的午後　有花　有你</p></section>
+<section class="mosaic rv">
+  <div class="tall"><img loading="lazy" src="photos/d1.jpg" alt="" style="object-position:50% 65%"></div>
+  <div class="sm"><img loading="lazy" src="photos/d2.jpg" alt="" style="object-position:40% 40%"></div>
+  <div class="sm"><img loading="lazy" src="photos/d3.jpg" alt="" style="object-position:55% 40%"></div>
 </section>
 
 <section class="cal">
@@ -344,6 +373,14 @@ body.opened .card{animation:cardin 1s cubic-bezier(.2,.8,.2,1) .9s both}
   </ul>
 </section>
 
+
+<section class="chap rv"><div class="hand">Wherever You Go</div><p class="poem">雪山下　草地上　你牽著我的手</p></section>
+<section class="wide bleed rv"><div class="ph"><img loading="lazy" src="photos/c1.jpg" alt="" style="object-position:60% 50%"></div></section>
+<section class="offset rv">
+  <div class="p"><img loading="lazy" src="photos/5.jpg" alt="" style="object-position:50% 60%"></div>
+  <p class="capt">Just the two of us,<br>and the road ahead.</p>
+</section>
+
 <section class="addr">
   <div class="hand rv">Address</div>
   <div class="vn rv">翡麗詩莊園</div>
@@ -362,13 +399,18 @@ body.opened .card{animation:cardin 1s cubic-bezier(.2,.8,.2,1) .9s both}
   </div>
 </section>
 
-<section class="colB rv">
-  <div class="w"><img loading="lazy" src="photos/1.jpg" alt=""></div>
-  <div class="lbl"><span>WELCOME</span><span>TO OUR WEDDING</span></div>
+
+
+<section class="chap rv" style="padding-top:100px"><div class="hand">Under the Stars</div><p class="poem">夜幕低垂　星光為我們點燈</p></section>
+<section class="pair rv">
+  <div class="p"><img loading="lazy" src="photos/e1.jpg" alt="" style="object-position:50% 55%"></div>
+  <div class="p low"><img loading="lazy" src="photos/e2.jpg" alt="" style="object-position:50% 60%"></div>
 </section>
+<section class="wide rv"><div class="ph"><img loading="lazy" src="photos/e3.jpg" alt="" style="object-position:40% 50%"></div></section>
+<section class="wide bleed rv" style="margin-top:12px"><div class="ph"><img loading="lazy" src="photos/e4.jpg" alt="" style="object-position:35% 40%"></div></section>
 
 <section class="end">
-  <div class="ph rv"><img loading="lazy" src="photos/5.jpg" alt=""></div>
+  <div class="ph rv"><img loading="lazy" src="photos/e5.jpg" alt="" style="object-position:45% 60%"></div>
   <div class="dt">DECEMBER 24TH 2026</div>
   <div class="see">See you soon</div>
   <div class="zh">婚禮見</div>
