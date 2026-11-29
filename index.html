@@ -253,6 +253,11 @@ body.opened .card{animation:cardin 1s cubic-bezier(.2,.8,.2,1) .9s both}
 .pill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:25;background:var(--ink);color:#f3efe7;padding:11px 20px;font-size:13.5px;letter-spacing:.16em;white-space:nowrap;box-shadow:0 8px 20px rgba(40,30,20,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1);border:0;font-family:var(--song);cursor:pointer}
 .pill b{color:#e9b8b3;font-weight:500;margin-left:.4em}
 .pill.show{transform:translate(-50%,0)}
+.quick{margin-top:14px;text-align:center}
+.quick p{font-size:12.5px;line-height:1.9;letter-spacing:.08em;color:var(--soft)}
+.qbtn{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.qbtn a{font-size:12.5px;letter-spacing:.2em;color:var(--ink);text-decoration:none;border:1px solid var(--rule);padding:7px 14px;background:rgba(247,243,236,.6)}
+html{scroll-behavior:smooth}
 /* 進場 */
 .rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
@@ -296,7 +301,11 @@ body.opened .card{animation:cardin 1s cubic-bezier(.2,.8,.2,1) .9s both}
     </div>
   </div></div>
   <p class="tkhint">截圖保存這張入場券　當天憑券找座位</p>
-  <div class="scrolldown">往下滑　看更多<span>⌄</span></div>
+  <div class="quick">
+    <p>入場券上已經有你需要的資訊了<br>往下是我們的婚紗照，有空再慢慢看 🤍</p>
+    <div class="qbtn"><a href="#addrSec">地圖與交通</a><a href="#daySec">婚禮時間</a></div>
+  </div>
+  <div class="scrolldown">往下滑　看婚紗照<span>⌄</span></div>
 </section>
 
 <header class="hero c">
@@ -365,7 +374,7 @@ body.opened .card{animation:cardin 1s cubic-bezier(.2,.8,.2,1) .9s both}
   <div class="cd rv" id="cd"><div><b>--</b><span>天</span></div><div><b>--</b><span>時</span></div><div><b>--</b><span>分</span></div><div><b>--</b><span>秒</span></div></div>
 </section>
 
-<section class="flow">
+<section class="flow" id="daySec">
   <div class="hand rv">The Day</div>
   <ul class="tl rv">
     <li><time>11:30</time><p>婚禮迎賓</p></li>
@@ -381,7 +390,7 @@ body.opened .card{animation:cardin 1s cubic-bezier(.2,.8,.2,1) .9s both}
   <p class="capt">Just the two of us,<br>and the road ahead.</p>
 </section>
 
-<section class="addr">
+<section class="addr" id="addrSec">
   <div class="hand rv">Address</div>
   <div class="vn rv">翡麗詩莊園</div>
   <div class="ven">Feller Manor</div>
