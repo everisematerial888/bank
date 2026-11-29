@@ -478,8 +478,10 @@ $('copyAddr').addEventListener('click',function(){var t='台北市松山區敦�
 function generic(){
   document.querySelector('.tstub').style.display='none';$('ticket').style.setProperty('--cut','200%');$('ticket').style.height='auto';$('ticket').style.minHeight='0';document.querySelector('.tph').style.flexBasis='auto';document.querySelector('.tph').style.height='52svh';document.querySelector('.tmain').style.padding='22px 18px 26px';document.querySelector('.tkhint').style.display='none';
 }
-var code=new URLSearchParams(location.search).get('g')||(location.hash||'').replace(/^#/,'');
-if(!/^[a-f0-9]{10}$/.test(code||''))code='72f0780beb'; /* 沒有專屬代碼時，顯示新郎新娘的範例入場券 */
+var raw0=new URLSearchParams(location.search).get('g')||(location.hash||'').replace(/^#/,'');
+var ovName=null,mm0=/^([a-f0-9]{10})(?:\.([A-Za-z0-9_-]+))?$/.exec(raw0||'');
+var code=mm0?mm0[1]:'72f0780beb'; /* 沒有專屬代碼時，顯示新郎新娘的範例入場券 */
+if(mm0&&mm0[2]){try{var b64=mm0[2].replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';ovName=decodeURIComponent(escape(atob(b64))).slice(0,40);}catch(e){}}
 if(code&&/^[a-f0-9]{10}$/.test(code)&&window.crypto&&crypto.subtle){
   var enc=new TextEncoder(),hex=function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');};
   Promise.all([fetch('g.json',{cache:'no-store'}).then(function(r){return r.json();}),crypto.subtle.digest('SHA-256',enc.encode('i:'+code)),crypto.subtle.digest('SHA-256',enc.encode('k:'+code))]).then(function(r){
@@ -488,6 +490,7 @@ if(code&&/^[a-f0-9]{10}$/.test(code)&&window.crypto&&crypto.subtle){
     return crypto.subtle.importKey('raw',r[2],'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12));});
   }).then(function(buf){
     var x=JSON.parse(new TextDecoder().decode(buf));
+    if(ovName)x.n=ovName;
     $('envTo').innerHTML='致　<b></b>';$('envTo').querySelector('b').textContent=x.n;
     $('dear').innerHTML='親愛的 <b></b>';$('dear').querySelector('b').textContent=x.n;
     document.title=x.n+'｜游禮睿 & 唐芯翎 婚禮邀請';
